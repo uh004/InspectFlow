@@ -1,0 +1,30 @@
+project:
+  name: inspectflow
+  seed: 42
+
+dataset:
+  deeppcb:
+    root: data/DeepPCB-master
+    excluded_sample_ids:
+      - "90100034"
+    enforce_group_disjoint: true
+
+matching:
+  mode: location_only
+  iou_threshold: 0.33
+  one_to_one: true
+
+promotion_gate:
+  require_recall_non_decreasing: true
+  max_new_fn: 0
+  target_fp_reduction_pct: 30.0
+
+agent:
+  allow_locked_test: false
+  max_iterations: 3
+  allowed_strategies:
+    - threshold_tuning
+    - hard_negative_retrain
+    - rule_param_tuning
+    - defect_augmentation_retrain
+    - inference_optimization
